@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Becky Delicacies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: linear-gradient(180deg, #050303 0%, #1a0f0a 40%, #0c0908 100%); color: #fff8ef; overflow-x: hidden; }
+        a { color: inherit; }
+        nav { position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; background: rgba(8, 4, 4, 0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); gap: 18px; }
+        .nav-left, .nav-right { display: flex; align-items: center; gap: 18px; }
+        .nav-left { flex-wrap: wrap; }
+        .nav-right { margin-left: auto; }
+        .logo { color: white; font-size: 1.45rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+        .logo span { color: goldenrod; }
+        nav ul { display: flex; list-style: none; gap: 24px; flex-wrap: wrap; }
+        nav ul li a { text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255, 248, 239, 0.86); transition: color 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { color: #f1c76f; }
+        .icon-link { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); transition: transform 0.3s ease, background 0.3s ease; }
+        .icon-link:hover { background: goldenrod; transform: translateY(-2px); }
+        .page-hero { padding: 110px 6% 80px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; background: radial-gradient(circle at top left, rgba(218, 165, 32, 0.24), transparent 35%), linear-gradient(180deg, #110909 0%, #160d0b 100%); }
+        .hero-copy h1 { font-size: clamp(2.8rem, 5vw, 4.8rem); line-height: 1.05; margin-bottom: 20px; }
+        .hero-copy p { max-width: 700px; font-size: 1.08rem; line-height: 1.9; color: rgba(255, 248, 239, 0.82); margin-bottom: 26px; }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: 12px; }
+        .hero-badges span { padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(241, 199, 111, 0.2); color: #f1c76f; text-transform: uppercase; letter-spacing: 1px; font-size: 0.76rem; font-weight: 700; }
+        .hero-panel { padding: 32px; border-radius: 28px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(241, 199, 111, 0.16); box-shadow: 0 22px 45px rgba(0, 0, 0, 0.3); }
+        .hero-panel h2 { color: #f1c76f; margin-bottom: 14px; }
+        .hero-panel p { color: rgba(255, 248, 239, 0.8); line-height: 1.8; margin-bottom: 20px; }
+        .hero-panel ul { list-style: none; display: grid; gap: 12px; }
+        .hero-panel li { position: relative; padding-left: 22px; color: rgba(255, 248, 239, 0.82); }
+        .hero-panel li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; top: 0; color: goldenrod; }
+        .content-section { padding: 86px 6%; }
+        .section-heading { max-width: 760px; margin: 0 auto 36px; text-align: center; }
+        .section-heading h2 { font-size: clamp(2rem, 4vw, 3.2rem); color: #f1c76f; margin-bottom: 12px; }
+        .section-heading p { color: rgba(255, 248, 239, 0.78); line-height: 1.8; }
+        .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+        .story-card { padding: 30px; border-radius: 26px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2); }
+        .story-card h3 { color: #fff; margin-bottom: 14px; font-size: 1.35rem; }
+        .story-card p { color: rgba(255, 248, 239, 0.8); line-height: 1.85; }
+        .objectives-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .objective-card { padding: 28px; border-radius: 26px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(241, 199, 111, 0.16); box-shadow: 0 20px 34px rgba(0, 0, 0, 0.24); }
+        .objective-icon { width: 58px; height: 58px; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px; background: rgba(241, 199, 111, 0.14); color: #f1c76f; font-size: 1.35rem; }
+        .objective-card h3 { margin-bottom: 12px; }
+        .objective-card p { line-height: 1.8; color: rgba(255, 248, 239, 0.78); }
+        .timeline-section { position: relative; background: linear-gradient(180deg, #121111 0%, #19100d 100%); }
+        .timeline-wrapper { position: relative; max-width: 1180px; margin: 0 auto; padding: 10px 0 0; }
+        .timeline-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; transform: translateX(-50%); background: linear-gradient(180deg, rgba(241, 199, 111, 0.2), #f1c76f 14%, #dba63a 86%, rgba(241, 199, 111, 0.2)); box-shadow: 0 0 18px rgba(241, 199, 111, 0.7); }
+        .timeline-item { position: relative; display: grid; grid-template-columns: 1fr 80px 1fr; align-items: center; margin-bottom: 36px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-year { grid-column: 2; justify-self: center; align-self: start; font-size: 2rem; font-weight: 800; color: white; z-index: 2; background: #171110; padding: 8px 12px; border-radius: 999px; }
+        .timeline-dot { position: absolute; left: 50%; top: 86px; width: 22px; height: 22px; border-radius: 50%; transform: translateX(-50%); background: #f1c76f; box-shadow: 0 0 0 12px rgba(241, 199, 111, 0.08), 0 0 22px rgba(241, 199, 111, 0.95); z-index: 2; }
+        .timeline-card { padding: 28px 30px; border-radius: 34px; border: 3px solid #f1c76f; background: rgba(4, 4, 4, 0.92); box-shadow: 0 0 20px rgba(241, 199, 111, 0.45); min-height: 220px; }
+        .timeline-card h3 { font-size: 1.5rem; margin-bottom: 12px; color: #fff; }
+        .timeline-card p { line-height: 1.85; color: rgba(255, 255, 255, 0.82); }
+        .timeline-item:nth-child(odd) .timeline-card { grid-column: 1; text-align: left; }
+        .timeline-item:nth-child(even) .timeline-card { grid-column: 3; text-align: left; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .testimonial-card { padding: 28px; border-radius: 24px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22); }
+        .testimonial-card i { color: #f1c76f; font-size: 1.4rem; margin-bottom: 16px; display: inline-block; }
+        .testimonial-card p { color: rgba(255, 248, 239, 0.8); line-height: 1.85; margin-bottom: 16px; }
+        .testimonial-card strong { display: block; color: white; }
+        .testimonial-card span { color: rgba(255, 248, 239, 0.62); font-size: 0.92rem; }
+        .newsletter-section { padding: 86px 6%; background: linear-gradient(180deg, #1a100b 0%, #f9ebd6 100%); }
+        .newsletter-card { max-width: 980px; margin: 0 auto; padding: 38px; border-radius: 32px; background: rgba(255, 252, 247, 0.9); border: 1px solid rgba(92, 46, 15, 0.1); box-shadow: 0 24px 50px rgba(92, 46, 15, 0.16); display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; color: #3a220f; }
+        .newsletter-copy h2 { font-size: clamp(2rem, 4vw, 3rem); color: #5c2e0f; margin-bottom: 12px; }
+        .newsletter-copy p { line-height: 1.8; color: #6c5445; }
+        .newsletter-form { display: grid; gap: 14px; }
+        .newsletter-form input { width: 100%; padding: 15px 18px; border-radius: 999px; border: 1px solid rgba(92, 46, 15, 0.16); background: white; color: #3a220f; outline: none; }
+        .newsletter-form button { padding: 15px 18px; border: none; border-radius: 999px; background: #5c2e0f; color: white; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .newsletter-form button:hover { transform: translateY(-2px); box-shadow: 0 14px 24px rgba(92, 46, 15, 0.2); }
+        .newsletter-note { font-size: 0.92rem; color: #7a6252; }
+        .site-footer { padding: 34px 6%; background: #110909; color: rgba(255, 245, 231, 0.82); border-top: 1px solid rgba(241, 199, 111, 0.14); }
+        .footer-content { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .footer-copy strong { color: #f1c76f; }
+        .footer-copy p { line-height: 1.8; }
+        .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .footer-links a, .footer-links span { color: rgba(255, 245, 231, 0.82); text-decoration: none; }
+        .footer-links a:hover { color: #f1c76f; }
+        .reveal-on-scroll { opacity: 0; transform: translateY(60px); transition: opacity 0.75s ease, transform 0.75s ease; }
+        .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+        .story-grid > :nth-child(2), .objectives-grid > :nth-child(2), .testimonials-grid > :nth-child(2) { transition-delay: 0.12s; }
+        .objectives-grid > :nth-child(3), .testimonials-grid > :nth-child(3) { transition-delay: 0.24s; }
+        @media (max-width: 1100px) {
+            .page-hero, .story-grid, .objectives-grid, .testimonials-grid, .newsletter-card { grid-template-columns: 1fr; }
+            .timeline-line { left: 28px; transform: none; }
+            .timeline-item { grid-template-columns: 56px 1fr; gap: 18px; }
+            .timeline-year { grid-column: 2; justify-self: start; }
+            .timeline-dot { left: 28px; top: 88px; transform: translateX(-50%); }
+            .timeline-card { grid-column: 2 !important; }
+        }
+        @media (max-width: 980px) {
+            .nav-left, .nav-right { width: 100%; justify-content: center; }
+            nav ul { justify-content: center; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 16px 5%; }
+            .page-hero, .content-section, .newsletter-section, .site-footer { padding-left: 5%; padding-right: 5%; }
+            .page-hero { padding-top: 90px; }
+            .timeline-card { min-height: auto; }
+            .newsletter-card { padding: 28px; }
+            .footer-content { justify-content: center; text-align: center; }
+            .nav-left { text-align: center; }
+            nav ul { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <a class="logo" href="scroll.html">BECKY <span>DELICACIES</span></a>
+            <ul>
+                <li><a href="scroll.html">Home</a></li>
+                <li><a class="active" href="#about-story">About</a></li>
+                <li><a href="#history-development">History</a></li>
+                <li><a href="#our-objectives">Objectives</a></li>
+                <li><a href="#student-testimonials">Testimonials</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <a class="icon-link" href="order.html#cart-panel" title="Cart"><i class="fas fa-cart-shopping"></i></a>
+            <a class="icon-link" href="signup.html" title="Sign Up"><i class="fas fa-user-plus"></i></a>
+            <a class="icon-link" href="https://api.whatsapp.com/send?phone=254757868146" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="hero-copy reveal-on-scroll">
+            <h1>Our Story Is Baked Into Every Celebration</h1>
+            <p>Becky Delicacies is built on tradition, creativity, and the joy of seeing people gather around something beautiful and delicious. We create cakes, desserts, and learning experiences that feel personal, polished, and memorable from the very first bite.</p>
+            <div class="hero-badges">
+                <span>Custom Cakes</span>
+                <span>Training & Mentorship</span>
+                <span>Event Dessert Styling</span>
+            </div>
+        </div>
+        <aside class="hero-panel reveal-on-scroll">
+            <h2>What We Stand For</h2>
+            <p>Our bakery combines warm hospitality with premium finishing. Whether we are preparing a wedding showpiece or guiding a student in class, we care deeply about excellence, consistency, and genuine service.</p>
+            <ul>
+                <li>Tradition rooted in handcrafted baking</li>
+                <li>Modern designs tailored to each client</li>
+                <li>Practical mentorship for growing bakers</li>
+            </ul>
+        </aside>
+    </section>
+
+    <section class="content-section" id="about-story">
+        <div class="section-heading reveal-on-scroll">
+            <h2>About Us and Our Tradition</h2>
+            <p>Our tradition is simple: bake with care, serve with joy, and never lose the personal touch that makes each order feel special.</p>
+        </div>
+        <div class="story-grid">
+            <article class="story-card reveal-on-scroll">
+                <h3>Where We Started</h3>
+                <p>Becky Delicacies began as a small passion-driven baking venture with a home oven, trusted recipes, and a desire to make quality celebration cakes more accessible. The earliest orders came from neighbors, friends, and referrals who loved the balance of flavor, beauty, and reliability in every bake.</p>
+            </article>
+            <article class="story-card reveal-on-scroll">
+                <h3>Our Baking Tradition</h3>
+                <p>We believe cakes should feel meaningful, not mass-produced. That is why our tradition centers on fresh preparation, thoughtful decoration, clear communication with clients, and a commitment to making every dessert table feel like it belongs to the occasion it serves.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-section timeline-section" id="history-development">
+        <div class="section-heading reveal-on-scroll">
+            <h2>Our History and Development</h2>
+            <p>Here is how Becky Delicacies has grown year by year from a focused local startup into a trusted name for cakes, classes, and event presentation.</p>
+        </div>
+        <div class="timeline-wrapper">
+            <div class="timeline-line"></div>
+            <div class="timeline-item reveal-on-scroll">
+                <div class="timeline-year">2023</div>
+                <div class="timeline-dot"></div>
+                <article class="timeline-card">
+                    <h3>The First Kitchen Chapter</h3>
+                    <p>We started with home-based baking, small celebration cakes, and a strong focus on quality. This was the year Becky Delicacies built trust with early customers through word-of-mouth referrals, neat finishing, and dependable delivery for birthdays and family events.</p>
+                </article>
+            </div>
+            <div class="timeline-item reveal-on-scroll">
+                <div class="timeline-year">2024</div>
+                <div class="timeline-dot"></div>
+                <article class="timeline-card">
+                    <h3>Growing Our Signature Style</h3>
+                    <p>Demand increased, and so did our range. We introduced more custom designs, improved packaging and presentation, and began taking on larger orders for showers, graduations, and themed parties. This year shaped the visual identity many customers now recognize.</p>
+                </article>
+            </div>
+            <div class="timeline-item reveal-on-scroll">
+                <div class="timeline-year">2025</div>
+                <div class="timeline-dot"></div>
+                <article class="timeline-card">
+                    <h3>Training and Event Expansion</h3>
+                    <p>Beyond baking for clients, we began sharing our knowledge through catering sessions and classes. We also expanded into dessert styling for events, helping customers enjoy a full experience with coordinated cakes, sweets, and presentation that elevated their celebrations.</p>
+                </article>
+            </div>
+            <div class="timeline-item reveal-on-scroll">
+                <div class="timeline-year">2026</div>
+                <div class="timeline-dot"></div>
+                <article class="timeline-card">
+                    <h3>A More Complete Brand</h3>
+                    <p>Today Becky Delicacies stands as a growing bakery brand offering premium cake artistry, practical baking mentorship, and event-ready dessert experiences. Our growth reflects consistency, customer trust, and a clear vision to keep improving while staying personal and authentic.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="our-objectives">
+        <div class="section-heading reveal-on-scroll">
+            <h2>Our Objectives</h2>
+            <p>Everything we do is guided by a few clear goals that keep our work purposeful, warm, and professional.</p>
+        </div>
+        <div class="objectives-grid">
+            <article class="objective-card reveal-on-scroll">
+                <div class="objective-icon"><i class="fas fa-cake-candles"></i></div>
+                <h3>Deliver Exceptional Cakes</h3>
+                <p>We aim to create cakes and desserts that look refined, taste memorable, and suit the exact tone of every event we serve.</p>
+            </article>
+            <article class="objective-card reveal-on-scroll">
+                <div class="objective-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Build Skilled Bakers</h3>
+                <p>Through our classes and mentoring sessions, we want to equip students with practical techniques, confidence, and professional habits.</p>
+            </article>
+            <article class="objective-card reveal-on-scroll">
+                <div class="objective-icon"><i class="fas fa-handshake-angle"></i></div>
+                <h3>Serve With Trust</h3>
+                <p>We work to remain reliable, responsive, and detail-focused so clients can depend on us for both everyday orders and major occasions.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-section" id="student-testimonials">
+        <div class="section-heading reveal-on-scroll">
+            <h2>Student Testimonials</h2>
+            <p>Our sessions are designed to help learners grow with clarity, hands-on guidance, and encouragement they can carry into their own baking journey.</p>
+        </div>
+        <div class="testimonials-grid">
+            <article class="testimonial-card reveal-on-scroll">
+                <i class="fas fa-quote-left"></i>
+                <p>The classes were practical and very easy to follow. I learned how to stack, smooth, and finish cakes with far more confidence than I had before.</p>
+                <strong>Naomi W.</strong>
+                <span>Beginner Class Student</span>
+            </article>
+            <article class="testimonial-card reveal-on-scroll">
+                <i class="fas fa-quote-left"></i>
+                <p>What stood out most was the patience and professionalism. Every question was answered clearly, and I left with techniques I now use for client orders.</p>
+                <strong>Faith K.</strong>
+                <span>Advanced Session Student</span>
+            </article>
+            <article class="testimonial-card reveal-on-scroll">
+                <i class="fas fa-quote-left"></i>
+                <p>The premium mentoring helped me understand presentation, pricing, and how to package my baking as a serious business. It was worth every lesson.</p>
+                <strong>Mercy A.</strong>
+                <span>Premium Mentorship Student</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter">
+        <div class="newsletter-card reveal-on-scroll">
+            <div class="newsletter-copy">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Stay close to Becky Delicacies for new class openings, customer offers, fresh cake collections, and updates from our growing bakery journey.</p>
+            </div>
+            <form class="newsletter-form">
+                <input type="text" name="name" placeholder="Enter your name">
+                <input type="email" name="email" placeholder="Enter your email address">
+                <button type="submit">Subscribe Now</button>
+                <p class="newsletter-note">We share relevant bakery updates, seasonal offers, and class announcements only.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-copy">
+                <p>&copy; 2026 <strong>Becky Delicacies</strong>. Fulfillment of Becky Enterprise Ltd.</p>
+                <p>Fresh cakes, event desserts, and baking classes made with care.</p>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:naomiwambui728@gmail.com">naomiwambui728@gmail.com</a>
+                <a href="tel:+254757868146">+254 757 868 146</a>
+                <a href="https://api.whatsapp.com/send?phone=254757868146" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <span>Nairobi, Kenya</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const newsletterForms = document.querySelectorAll('.newsletter-form');
+        newsletterForms.forEach((form) => {
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                form.reset();
+            });
+        });
+        const revealItems = document.querySelectorAll('.reveal-on-scroll');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.18 });
+        revealItems.forEach((item) => revealObserver.observe(item));
+    </script>
+</body>
+</html>

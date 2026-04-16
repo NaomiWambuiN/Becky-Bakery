@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Becky Enterprise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+        body { min-height: 100vh; background: linear-gradient(135deg, #2a140b, #c78b2a); padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+        .signup-card { width: min(560px, 100%); background: rgba(255, 255, 255, 0.94); border-radius: 30px; padding: 34px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18); }
+        .signup-card h1 { color: #5c2e0f; margin-bottom: 10px; }
+        .signup-card p { color: #6c5445; margin-bottom: 20px; line-height: 1.6; }
+        .tab-row { display: flex; gap: 10px; margin-bottom: 18px; }
+        .tab-btn { flex: 1; border: none; border-radius: 999px; padding: 12px 16px; background: #ead5bb; color: #5c2e0f; font-weight: 700; cursor: pointer; transition: 0.25s ease; }
+        .tab-btn.active { background: #5c2e0f; color: white; }
+        .panel { display: none; }
+        .panel.active { display: block; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; margin-bottom: 8px; color: #5c2e0f; font-weight: 600; }
+        .field input { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(92, 46, 15, 0.18); outline: none; }
+        .main-btn, .back-link { width: 100%; border: none; border-radius: 999px; padding: 14px 16px; font-weight: 700; text-align: center; text-decoration: none; display: inline-block; }
+        .main-btn { background: #5c2e0f; color: white; cursor: pointer; margin-top: 8px; }
+        .back-link { margin-top: 12px; background: #f0ddc0; color: #5c2e0f; }
+        .note { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: #fff5e8; color: #6c5445; font-size: 0.95rem; line-height: 1.5; }
+        .message { margin-top: 16px; color: #5c2e0f; font-weight: 600; min-height: 24px; }
+        .site-footer { width: min(900px, 100%); background: rgba(31, 14, 7, 0.88); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 24px 28px; color: rgba(255, 244, 231, 0.88); }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .footer-copy strong { color: #f1c76f; }
+        .footer-copy p { line-height: 1.8; }
+        .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .footer-links a, .footer-links span { color: rgba(255, 244, 231, 0.88); text-decoration: none; }
+        .footer-links a:hover { color: #f1c76f; }
+        @media (max-width: 640px) { .footer-content { justify-content: center; text-align: center; } }
+    </style>
+</head>
+<body>
+    <div class="signup-card">
+        <h1>Welcome to Becky Enterprise</h1>
+        <p>Create an account for faster ordering, or sign in if you already have one.</p>
+
+        <div class="tab-row">
+            <button class="tab-btn active" type="button" data-target="signupPanel">Sign Up</button>
+            <button class="tab-btn" type="button" data-target="signinPanel">Sign In</button>
+        </div>
+
+        <section class="panel active" id="signupPanel">
+            <form id="signupForm">
+                <div class="field"><label for="fullName">Full Name</label><input id="fullName" type="text" required></div>
+                <div class="field"><label for="email">Email Address</label><input id="email" type="email" required></div>
+                <div class="field"><label for="password">Password</label><input id="password" type="password" required></div>
+                <button class="main-btn" type="submit">Create Account</button>
+            </form>
+            <div class="note">This project is a static website, so it cannot send a real automatic email by itself without a mail server or email service. After sign up, this page opens a ready-made welcome email draft in the visitor's email app.</div>
+        </section>
+
+        <section class="panel" id="signinPanel">
+            <form id="signinForm">
+                <div class="field"><label for="signinEmail">Email Address</label><input id="signinEmail" type="email" required></div>
+                <div class="field"><label for="signinPassword">Password</label><input id="signinPassword" type="password" required></div>
+                <button class="main-btn" type="submit">Sign In</button>
+            </form>
+        </section>
+
+        <a class="back-link" href="scroll.html">Back to Home</a>
+        <div class="message" id="authMessage"></div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-copy">
+                <p>&copy; 2026 <strong>Becky Delicacies</strong>. Fulfillment of Becky Enterprise Ltd.</p>
+                <p>Fresh cakes, event desserts, and baking classes made with care.</p>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:naomiwambui728@gmail.com">naomiwambui728@gmail.com</a>
+                <a href="tel:+254757868146">+254 757 868 146</a>
+                <a href="https://api.whatsapp.com/send?phone=254757868146" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <span>Nairobi, Kenya</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const authTabs = document.querySelectorAll('.tab-btn');
+        const authPanels = document.querySelectorAll('.panel');
+        const signupForm = document.getElementById('signupForm');
+        const signinForm = document.getElementById('signinForm');
+        const authMessage = document.getElementById('authMessage');
+        const usersKey = 'beckyEnterpriseUsers';
+        const activeUserKey = 'beckyEnterpriseUser';
+
+        function getUsers() {
+            try {
+                return JSON.parse(localStorage.getItem(usersKey)) || [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem(usersKey, JSON.stringify(users));
+        }
+
+        authTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                authTabs.forEach((btn) => btn.classList.remove('active'));
+                authPanels.forEach((panel) => panel.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.target).classList.add('active');
+                authMessage.textContent = '';
+            });
+        });
+
+        signupForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const users = getUsers();
+
+            if (users.some((user) => user.email === email)) {
+                authMessage.textContent = 'That email already has an account. Please sign in instead.';
+                return;
+            }
+
+            const newUser = { name, email, password };
+            users.push(newUser);
+            saveUsers(users);
+            localStorage.setItem(activeUserKey, JSON.stringify({ name, email }));
+            authMessage.textContent = `${name}, your account has been created and you are now signed in.`;
+            signupForm.reset();
+
+            const subject = encodeURIComponent('Welcome to Becky Enterprise');
+            const body = encodeURIComponent(`Hello ${name},\n\nWelcome to Becky Enterprise. We are excited to have you with us for cake orders, catering sessions, and baking classes.\n\nWarm regards,\nBecky Enterprise`);
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        });
+
+        signinForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const email = document.getElementById('signinEmail').value.trim().toLowerCase();
+            const password = document.getElementById('signinPassword').value;
+            const users = getUsers();
+            const user = users.find((entry) => entry.email === email && entry.password === password);
+
+            if (!user) {
+                authMessage.textContent = 'We could not find that account. Check your email and password, or create a new account.';
+                return;
+            }
+
+            localStorage.setItem(activeUserKey, JSON.stringify({ name: user.name, email: user.email }));
+            authMessage.textContent = `Welcome back, ${user.name}. You are now signed in.`;
+            signinForm.reset();
+        });
+    </script>
+</body>
+</html>

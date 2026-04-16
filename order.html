@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Cakes | Becky Enterprise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(180deg, #fbf4eb 0%, #f3dfc5 100%); color: #2d1b10; }
+        .page-shell { width: min(1200px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 60px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+        .topbar a { text-decoration: none; }
+        .brand { font-size: 1.5rem; font-weight: 800; color: #5c2e0f; letter-spacing: 1px; }
+        .brand span { color: #c78b2a; }
+        .brand-block { display: flex; flex-direction: column; gap: 10px; }
+        .top-nav { display: flex; gap: 12px; flex-wrap: wrap; }
+        .top-nav a { padding: 10px 16px; border-radius: 999px; background: rgba(92, 46, 15, 0.08); color: #5c2e0f; font-weight: 700; font-size: 0.9rem; }
+        .top-nav a:hover { background: #5c2e0f; color: white; }
+        .top-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .icon-link { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; background: #5c2e0f; transition: 0.3s ease; }
+        .icon-link:hover { background: #c78b2a; transform: translateY(-2px); }
+        .search-box { display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.72); border-radius: 999px; padding: 8px 8px 8px 18px; box-shadow: 0 12px 24px rgba(92, 46, 15, 0.12); flex: 1 1 320px; }
+        .search-box input { min-width: min(320px, 55vw); border: none; background: transparent; outline: none; color: #2d1b10; font-size: 1rem; }
+        .search-box button { border: none; background: #c78b2a; color: white; padding: 10px 16px; border-radius: 999px; cursor: pointer; font-weight: 700; }
+        .hero-card { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 24px; margin-bottom: 30px; }
+        .intro, .cart-panel { background: rgba(255, 255, 255, 0.78); border-radius: 30px; padding: 28px; box-shadow: 0 20px 40px rgba(92, 46, 15, 0.12); }
+        .intro h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 12px; color: #5c2e0f; }
+        .intro p { line-height: 1.7; color: #5f493b; }
+        .cart-panel h2 { margin-bottom: 14px; color: #5c2e0f; }
+        .cart-count { display: inline-block; margin-left: 8px; background: #c78b2a; color: white; border-radius: 999px; padding: 4px 10px; font-size: 0.85rem; }
+        .cart-items { display: grid; gap: 12px; margin: 18px 0; max-height: 250px; overflow-y: auto; }
+        .cart-item, .empty-cart { padding: 14px 16px; border-radius: 18px; background: #fff7ef; border: 1px solid rgba(92, 46, 15, 0.08); }
+        .cart-item strong, .cart-item span { display: block; }
+        .cart-item button { margin-top: 10px; border: none; background: transparent; color: #b04d2d; cursor: pointer; font-weight: 700; padding: 0; }
+        .cart-total { font-weight: 800; color: #5c2e0f; }
+        .cakes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+        .cake-card { background: rgba(255, 255, 255, 0.82); border-radius: 28px; overflow: hidden; box-shadow: 0 18px 35px rgba(92, 46, 15, 0.12); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .cake-card:hover { transform: translateY(-8px); box-shadow: 0 26px 45px rgba(92, 46, 15, 0.16); }
+        .cake-card img { width: 100%; height: 230px; object-fit: cover; }
+        .cake-content { padding: 20px; }
+        .cake-content h3 { color: #5c2e0f; margin-bottom: 8px; }
+        .cake-content p { color: #5f493b; line-height: 1.6; min-height: 72px; }
+        .price { display: block; margin: 14px 0 16px; font-weight: 800; color: #c78b2a; font-size: 1.15rem; }
+        .card-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .card-actions button, .card-actions a { flex: 1; min-width: 120px; text-align: center; border: none; border-radius: 999px; padding: 12px 16px; font-weight: 700; cursor: pointer; text-decoration: none; transition: 0.3s ease; }
+        .primary-btn { background: #5c2e0f; color: white; }
+        .secondary-btn { background: #c78b2a; color: white; }
+        .primary-btn:hover, .secondary-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .status-note { margin-top: 10px; color: #5c2e0f; font-weight: 600; }
+        .payment-modal { position: fixed; inset: 0; background: rgba(25, 13, 7, 0.62); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000; }
+        .payment-modal.active { display: flex; }
+        .payment-card { width: min(460px, 100%); background: #fffaf4; border-radius: 30px; padding: 28px; box-shadow: 0 26px 48px rgba(40, 18, 8, 0.2); }
+        .payment-card h2 { color: #5c2e0f; margin-bottom: 10px; }
+        .payment-card p { color: #6b5240; line-height: 1.6; margin-bottom: 14px; }
+        .payment-card ol { margin: 10px 0 16px 20px; color: #6b5240; line-height: 1.7; }
+        .payment-field { margin-bottom: 16px; }
+        .payment-field label { display: block; margin-bottom: 8px; color: #5c2e0f; font-weight: 700; }
+        .payment-field input { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(92, 46, 15, 0.18); outline: none; }
+        .payment-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+        .payment-actions button { flex: 1; border: none; border-radius: 999px; padding: 13px 16px; font-weight: 700; cursor: pointer; }
+        .cancel-btn { background: #ead5bb; color: #5c2e0f; }
+        .pay-btn { background: #5c2e0f; color: white; }
+        .payment-meta { margin-top: 10px; padding: 12px 14px; border-radius: 18px; background: #fff1df; color: #6b5240; font-size: 0.95rem; }
+        .config-note { margin-top: 12px; padding: 12px 14px; border-radius: 18px; background: #f7e3c4; color: #6b5240; font-size: 0.93rem; }
+        .payment-result { margin-top: 14px; color: #5c2e0f; font-weight: 700; min-height: 22px; }
+        .site-footer { background: #2b180f; color: rgba(255, 244, 231, 0.86); padding: 30px 0; margin-top: 30px; }
+        .footer-content { width: min(1200px, calc(100% - 32px)); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .footer-copy strong { color: #f1c76f; }
+        .footer-copy p { line-height: 1.8; }
+        .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .footer-links a, .footer-links span { color: rgba(255, 244, 231, 0.86); text-decoration: none; }
+        .footer-links a:hover { color: #f1c76f; }
+        @media (max-width: 900px) { .hero-card { grid-template-columns: 1fr; } .topbar { align-items: stretch; } .brand-block, .top-actions { width: 100%; } }
+        @media (max-width: 640px) { .page-shell, .footer-content { width: min(100% - 20px, 1200px); } .topbar { gap: 14px; } .brand { font-size: 1.2rem; } .top-nav { justify-content: center; } .top-nav a { flex: 1 1 120px; text-align: center; } .top-actions { justify-content: center; } .search-box { width: 100%; flex: 1 1 100%; padding-left: 14px; } .search-box input { min-width: 0; width: 100%; } .icon-link { width: 42px; height: 42px; } .intro, .cart-panel, .payment-card { padding: 22px; border-radius: 24px; } .cakes-grid { grid-template-columns: 1fr; } .cake-content p { min-height: 0; } .card-actions button, .card-actions a, .payment-actions button { min-width: 100%; } .payment-modal { padding: 12px; } .payment-card ol { margin-left: 18px; } .footer-content { justify-content: center; text-align: center; } }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <div class="topbar">
+            <div class="brand-block">
+                <a class="brand" href="scroll.html">BECKY <span>DELICACIES</span></a>
+                <nav class="top-nav" aria-label="Order page navigation">
+                    <a href="scroll.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="order.html">Order</a>
+                </nav>
+            </div>
+            <div class="top-actions">
+                <form class="search-box" id="searchForm">
+                    <input id="searchInput" type="search" placeholder="Search by cake name or flavor">
+                    <button type="submit"><i class="fas fa-magnifying-glass"></i></button>
+                </form>
+                <a class="icon-link" href="#cart-panel" title="View Cart"><i class="fas fa-cart-shopping"></i></a>
+                <a class="icon-link" href="signup.html" title="Sign Up"><i class="fas fa-user-plus"></i></a>
+            </div>
+        </div>
+        <section class="hero-card">
+            <div class="intro">
+                <h1>Choose Your Perfect Cake</h1>
+                <p>Browse our cakes, compare flavors, and add your favorites to the cart. The order button now opens clear payment instructions so the customer can pay to your Pochi la Biashara number and then submit the M-Pesa code.</p>
+                <p class="status-note" id="statusNote">Use the search box to filter cakes instantly.</p>
+            </div>
+            <aside class="cart-panel" id="cart-panel">
+                <h2>Your Cart <span class="cart-count" id="cartCount">0</span></h2>
+                <div class="cart-items" id="cartItems"></div>
+                <div class="cart-total" id="cartTotal">Total: $0</div>
+            </aside>
+        </section>
+        <section class="cakes-grid" id="cakesGrid"></section>
+    </div>
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-card">
+            <h2>Complete Your Order</h2>
+            <p id="paymentCakeInfo">Follow the steps below to pay for your selected cake and send the confirmation details.</p>
+            <ol>
+                <li>Send the exact amount shown below to Pochi la Biashara number <strong>0799445081</strong>.</li>
+                <li>Wait for the M-Pesa confirmation message on your phone.</li>
+                <li>Enter your phone number and M-Pesa code here, then send the confirmation email.</li>
+            </ol>
+            <form id="paymentForm">
+                <div class="payment-field">
+                    <label for="customerPhone">Phone Number</label>
+                    <input id="customerPhone" name="customer_phone" type="tel" placeholder="e.g. 07XXXXXXXX or 2547XXXXXXXX" required>
+                </div>
+                <div class="payment-field">
+                    <label for="mpesaCode">M-Pesa Code</label>
+                    <input id="mpesaCode" name="mpesa_code" type="text" placeholder="e.g. QAB123XYZ9" required>
+                </div>
+                <input id="cakeNameField" name="cake_name" type="hidden">
+                <input id="cakeFlavorField" name="cake_flavor" type="hidden">
+                <input id="cakeAmountField" name="cake_amount" type="hidden">
+                <input name="paybill_target" type="hidden" value="Pochi la Biashara 0799445081">
+                <input name="to_email" type="hidden" value="naomiwambui728@gmail.com">
+                <div class="payment-meta" id="paymentAmountInfo">Amount: KSh 0</div>
+                <div class="payment-meta">Pay to Pochi la Biashara: 0799445081</div>
+                <div class="config-note" id="emailJsNote">Automatic email is ready. Add your EmailJS keys in the script once to activate live delivery.</div>
+                <div class="payment-actions">
+                    <button class="cancel-btn" type="button" id="closePaymentModal">Cancel</button>
+                    <button class="pay-btn" type="submit">Submit Payment Code</button>
+                </div>
+            </form>
+            <div class="payment-result" id="paymentResult"></div>
+        </div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-copy">
+                <p>&copy; 2026 <strong>Becky Delicacies</strong>. Fulfillment of Becky Enterprise Ltd.</p>
+                <p>Fresh cakes, event desserts, and baking classes made with care.</p>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:naomiwambui728@gmail.com">naomiwambui728@gmail.com</a>
+                <a href="tel:+254757868146">+254 757 868 146</a>
+                <a href="https://api.whatsapp.com/send?phone=254757868146" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <span>Nairobi, Kenya</span>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const cakes = [
+            { id: 'velvet-dream', name: 'Velvet Dream', flavor: 'Red Velvet & Cream Cheese', price: 1900, description: 'A rich red velvet sponge finished with silky cream cheese frosting for elegant celebrations.', image: 'images/cake.jpg' },
+            { id: 'eternal-love', name: 'Eternal Love', flavor: 'Classic Vanilla & Almond', price: 1800, description: 'Soft vanilla layers with almond notes, designed for weddings, engagements, and timeless moments.', image: 'images/wedding cake.jpg' },
+            { id: 'golden-night', name: 'Golden Night', flavor: 'Dark Chocolate & Caramel', price: 1799, description: 'Deep chocolate cake with caramel drizzle and a dramatic finish for premium events.', image: 'images/anniversary cake.jpg' },
+            { id: 'achievement', name: 'Achievement', flavor: 'Marble Sponge', price: 2500, description: 'A cheerful marble sponge perfect for graduations, promotions, and milestone parties.', image: 'images/graduaition cake ideas.jpg' },
+            { id: 'celebration', name: 'Celebration', flavor: 'Fruit & Nut', price: 2300, description: 'A lively fruit and nut cake that brings color, crunch, and joy to everyday occasions.', image: 'images/Our Budget Cakes available everyday, In different….jpg' },
+            { id: 'memories', name: 'Memories', flavor: 'Strawberry Swirl', price: 2100, description: 'A soft strawberry swirl cake made for baby showers, reunions, and sweet family memories.', image: 'images/Celebrate new beginnings and sweet memories in….jpg' }
+            ,
+            { id: 'pancakes', name: 'Pancakes', flavor: 'Classic Butter Pancakes', price: 350, description: 'Soft golden pancakes served as a simple sweet treat for breakfast tables, brunch setups, and cozy snack moments.', image: 'images/pancake.jpg' },
+            { id: 'cupcakes', name: 'Cupcakes', flavor: 'Vanilla and Berry Frosting', price: 400, description: 'Colorful celebration cupcakes topped with smooth swirls and sprinkles for parties, gifting, and dessert boxes.', image: 'images/Savor petite pleasures with these mini cupcake….jpg' },
+            { id: 'cookies', name: 'Cookies', flavor: 'Freshly Baked Assorted Cookies', price: 550, description: 'A crisp and buttery snack option perfect for tea time, dessert platters, and quick sweet cravings.', image: 'images/download (2).jpg' },
+            { id: 'smoothies', name: 'Smoothies', flavor: 'Tropical Fruit Blend', price: 300, description: 'Refreshing fruit smoothies blended smooth for a chilled, colorful, and energizing drink option.', image: 'images/This vibrant smoothie is bursting with the sunny….jpg' },
+            { id: 'cocktail', name: 'Cocktail', flavor: 'Sunrise Mixed Fruit Cocktail', price: 500, description: 'A vibrant layered cocktail-style drink prepared for events, lounge moments, and premium party serving.', image: 'images/cocktail.jpg' },
+            { id: 'juice', name: 'Juice', flavor: 'Fresh Mango Juice', price: 250, description: 'Fresh juice served cold with bright fruity flavor, ideal for breakfast, catering setups, and everyday refreshment.', image: 'images/Healthy Juice Ideas.jpg' },
+            { id: 'softdrink', name: 'Softdrink', flavor: 'Chilled Soda Selection', price: 200, description: 'Classic soft drinks served ice-cold to complete cake orders, snack tables, and casual event servings.', image: 'images/softdrink.jpg' },
+            { id: 'milkshake', name: 'Milkshake', flavor: 'Chocolate Cream Milkshake', price: 350, description: 'A rich and creamy milkshake topped with whipped cream for indulgent dessert lovers and cafe-style orders.', image: 'images/milkshake.jpg' }
+        ];
+        const cartKey = 'beckyEnterpriseCart';
+        const cakesGrid = document.getElementById('cakesGrid');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const statusNote = document.getElementById('statusNote');
+        const searchInput = document.getElementById('searchInput');
+        const searchForm = document.getElementById('searchForm');
+        const paymentModal = document.getElementById('paymentModal');
+        const paymentForm = document.getElementById('paymentForm');
+        const paymentCakeInfo = document.getElementById('paymentCakeInfo');
+        const paymentAmountInfo = document.getElementById('paymentAmountInfo');
+        const paymentResult = document.getElementById('paymentResult');
+        const closePaymentModal = document.getElementById('closePaymentModal');
+        const customerPhone = document.getElementById('customerPhone');
+        const mpesaCode = document.getElementById('mpesaCode');
+        const cakeNameField = document.getElementById('cakeNameField');
+        const cakeFlavorField = document.getElementById('cakeFlavorField');
+        const cakeAmountField = document.getElementById('cakeAmountField');
+        const emailJsNote = document.getElementById('emailJsNote');
+        let selectedCake = null;
+        const emailJsConfig = {
+            publicKey: 'PASTE_EMAILJS_PUBLIC_KEY_HERE',
+            serviceId: 'PASTE_EMAILJS_SERVICE_ID_HERE',
+            templateId: 'PASTE_EMAILJS_TEMPLATE_ID_HERE'
+        };
+        const emailJsReady = Object.values(emailJsConfig).every((value) => !value.startsWith('PASTE_'));
+
+        if (emailJsReady && window.emailjs) {
+            emailjs.init({ publicKey: emailJsConfig.publicKey });
+            emailJsNote.textContent = 'Automatic email delivery is active for payment confirmations.';
+        }
+
+        function getCart() { try { return JSON.parse(localStorage.getItem(cartKey)) || []; } catch (error) { return []; } }
+        function saveCart(cart) { localStorage.setItem(cartKey, JSON.stringify(cart)); }
+        function addToCart(cakeId) {
+            const cake = cakes.find(item => item.id === cakeId);
+            if (!cake) return;
+            const cart = getCart();
+            cart.push(cake);
+            saveCart(cart);
+            renderCart();
+            statusNote.textContent = `${cake.name} added to cart.`;
+            window.location.hash = 'cart-panel';
+        }
+        function removeFromCart(index) {
+            const cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+            renderCart();
+        }
+        function renderCart() {
+            const cart = getCart();
+            cartCount.textContent = cart.length;
+            if (!cart.length) {
+                cartItems.innerHTML = '<div class="empty-cart">Your cart is empty. Add a cake to start your order.</div>';
+                cartTotal.textContent = 'Total: KSh 0';
+                return;
+            }
+            cartItems.innerHTML = cart.map((item, index) => `<div class="cart-item"><strong>${item.name}</strong><span>${item.flavor}</span><span>KSh ${item.price}</span><button type="button" data-remove-index="${index}">Remove</button></div>`).join('');
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotal.textContent = `Total: KSh ${total}`;
+            cartItems.querySelectorAll('[data-remove-index]').forEach((button) => {
+                button.addEventListener('click', () => removeFromCart(Number(button.dataset.removeIndex)));
+            });
+        }
+        function openPaymentModal(cakeId) {
+            selectedCake = cakes.find((item) => item.id === cakeId);
+            if (!selectedCake) return;
+            paymentCakeInfo.textContent = `You are ordering ${selectedCake.name}. Pay first, then enter the phone number and M-Pesa code used for the payment.`;
+            paymentAmountInfo.textContent = `Amount: KSh ${selectedCake.price}`;
+            cakeNameField.value = selectedCake.name;
+            cakeFlavorField.value = selectedCake.flavor;
+            cakeAmountField.value = selectedCake.price;
+            paymentResult.textContent = '';
+            customerPhone.value = '';
+            mpesaCode.value = '';
+            paymentModal.classList.add('active');
+            customerPhone.focus();
+        }
+        function closePayment() {
+            paymentModal.classList.remove('active');
+            selectedCake = null;
+        }
+        function normalizePhone(phone) {
+            const digits = phone.replace(/\D/g, '');
+            if (digits.startsWith('254')) return digits;
+            if (digits.startsWith('0')) return `254${digits.slice(1)}`;
+            return digits;
+        }
+        function renderCakes(filter = '') {
+            const term = filter.trim().toLowerCase();
+            const visibleCakes = cakes.filter((cake) => !term || cake.name.toLowerCase().includes(term) || cake.flavor.toLowerCase().includes(term) || cake.description.toLowerCase().includes(term));
+            cakesGrid.innerHTML = visibleCakes.map((cake) => `<article class="cake-card" data-id="${cake.id}"><img src="${cake.image}" alt="${cake.name}"><div class="cake-content"><h3>${cake.name}</h3><p>${cake.description}</p><span class="price">KSh ${cake.price}</span><div><strong>${cake.flavor}</strong></div><div class="card-actions"><button class="primary-btn" type="button" data-order-id="${cake.id}">Order</button><button class="secondary-btn" type="button" data-add-id="${cake.id}">Add to Cart</button></div></div></article>`).join('');
+            if (!visibleCakes.length) cakesGrid.innerHTML = '<div class="empty-cart">No cakes matched your search. Try another cake name or flavor.</div>';
+            cakesGrid.querySelectorAll('[data-order-id]').forEach((button) => {
+                button.addEventListener('click', () => openPaymentModal(button.dataset.orderId));
+            });
+            cakesGrid.querySelectorAll('[data-add-id]').forEach((button) => {
+                button.addEventListener('click', () => addToCart(button.dataset.addId));
+            });
+        }
+        function readSearchFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('search') || params.get('cake') || '';
+        }
+        searchForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const query = searchInput.value.trim();
+            const nextUrl = query ? `order.html?search=${encodeURIComponent(query)}` : 'order.html';
+            window.history.replaceState({}, '', nextUrl);
+            renderCakes(query);
+            statusNote.textContent = query ? `Showing results for "${query}".` : 'Showing all cakes.';
+        });
+        closePaymentModal.addEventListener('click', closePayment);
+        paymentModal.addEventListener('click', (event) => {
+            if (event.target === paymentModal) closePayment();
+        });
+        paymentForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!selectedCake) return;
+            const phone = normalizePhone(customerPhone.value.trim());
+            const code = mpesaCode.value.trim().toUpperCase();
+            if (!/^2547\d{8}$/.test(phone)) {
+                paymentResult.textContent = 'Enter a valid Safaricom number in the format 07XXXXXXXX or 2547XXXXXXXX.';
+                return;
+            }
+            if (!/^[A-Z0-9]{8,12}$/.test(code)) {
+                paymentResult.textContent = 'Enter a valid M-Pesa code using letters and numbers from the payment message.';
+                return;
+            }
+            customerPhone.value = phone;
+            mpesaCode.value = code;
+            if (!emailJsReady || !window.emailjs) {
+                paymentResult.textContent = 'Automatic email is not live yet. Paste your EmailJS keys in order.html to activate it.';
+                statusNote.textContent = 'Waiting for EmailJS configuration.';
+                return;
+            }
+            paymentResult.textContent = 'Sending payment confirmation email...';
+            try {
+                await emailjs.sendForm(emailJsConfig.serviceId, emailJsConfig.templateId, paymentForm);
+                paymentResult.textContent = `Payment confirmation sent successfully for ${selectedCake.name}.`;
+                statusNote.textContent = `Payment code received for ${selectedCake.name}.`;
+                paymentForm.reset();
+                closePayment();
+            } catch (error) {
+                paymentResult.textContent = 'We could not send the payment confirmation email right now. Please try again.';
+                statusNote.textContent = 'Email delivery failed.';
+            }
+        });
+        const initialQuery = readSearchFromUrl();
+        searchInput.value = initialQuery;
+        renderCakes(initialQuery);
+        renderCart();
+        const initialCake = new URLSearchParams(window.location.search).get('cake');
+        if (initialQuery) statusNote.textContent = `Showing results for "${initialQuery}".`;
+        if (initialCake) {
+            const matchedCake = cakes.find((cake) => cake.name.toLowerCase() === initialCake.toLowerCase());
+            if (matchedCake) openPaymentModal(matchedCake.id);
+        }
+    </script>
+</body>
+</html>
